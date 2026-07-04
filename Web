@@ -1,0 +1,325 @@
+.
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md.Mister Hossain | Personal Website</title>
+
+    <!-- =========================================================
+        ১. এখান থেকে আপনার তথ্যগুলো পরিবর্তন করুন (সহজ এডিট)
+    ========================================================== -->
+    <script>
+        const MY_DATA = {
+            firstName: "Mister Hossain", // আপনার নামের প্রথম অংশ
+            lastName: "Munna", // আপনার নামের শেষ অংশ (যা গোল্ডেন কালার হবে)
+            profession: "Professional Business Administration Account Department  ",
+			profession: "Professional Business Administration Account Department  ",
+            profileImage: "https://i.ibb.co.com/vC6qdPCC/IMG-20260409-105717-724.jpg", // আপনার আপডেট করা ছবির লিঙ্ক
+            contact: "https://m.me/prem.chowdhury.327", // আপনার ইমেইল
+
+            // সোশ্যাল মিডিয়া লিঙ্কগুলো এখানে দিন
+            facebook: "https://www.facebook.com/share/1bSXgoMWp3/",
+            instagram: "https://instagram.com/yourlink",
+            youtube: "https://youtube.com/@misterlearningtech?si=3y8iR2NbAh1iVOiK",
+            telegram: "https://t.me/mister_learning_tech"
+        };
+    </script>
+
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Poppins:wght@300;400;600;800&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* ২. এখান থেকে কালার পরিবর্তন করতে পারেন */
+            --bg: #FF9A20BB;
+            --card-bg: rgba(12, 12, 12, 0.9);
+            --primary-gold: #FFD700;
+            --white: #FFFFFF;
+            --text-gray: #d1d1d1;
+
+            /* সোশ্যাল ব্র্যান্ড কালার */
+            --fb-color: #1877F2;
+            --ig-color: #E4405F;
+            --yt-color: #FF0000;
+            --tg-color: #26A5E4;
+
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- মূল ডিজাইন (এগুলো পরিবর্তন করার প্রয়োজন নেই) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(60px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            width: 90%;
+            max-width: 420px;
+            padding: 55px 35px;
+            border-radius: 45px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+            animation: cardFade 1.2s ease-out;
+        }
+
+        @keyframes cardFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-box {
+            position: relative;
+            width: 145px;
+            height: 145px;
+            margin: 0 auto 30px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-gold);
+            padding: 6px;
+            background: #000;
+            position: relative;
+            z-index: 5;
+        }
+
+        .rotating-ring {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            animation: spin 12s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hello-tag {
+            font-family: 'Syncopate', sans-serif;
+            color: var(--primary-gold);
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-bottom: 12px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: var(--primary-gold);
+        }
+
+        .profession-text {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .social-item {
+            width: 55px;
+            height: 55px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        /* Social Hover Effects */
+        .fb:hover {
+            color: #fff;
+            background: var(--fb-color);
+            border-color: var(--fb-color);
+            box-shadow: 0 10px 20px rgba(24, 119, 242, 0.4);
+            transform: translateY(-8px);
+        }
+
+        .ig:hover {
+            color: #fff;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            transform: translateY(-8px);
+        }
+
+        .yt:hover {
+            color: #fff;
+            background: var(--yt-color);
+            border-color: var(--yt-color);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.4);
+            transform: translateY(-8px);
+        }
+
+        .tg:hover {
+            color: #fff;
+            background: var(--tg-color);
+            border-color: var(--tg-color);
+            box-shadow: 0 10px 20px rgba(38, 165, 228, 0.4);
+            transform: translateY(-8px);
+        }
+
+        .contact-btn {
+            background: var(--primary-gold);
+            color: #000;
+            padding: 18px 40px;
+            border-radius: 100px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            border: 2px solid var(--primary-gold);
+        }
+
+        .contact-btn:hover {
+            background: transparent;
+            color: var(--primary-gold);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="profile-card" id="card">
+        <div class="profile-box">
+            <div class="rotating-ring"></div>
+            <img src="" id="display-img" alt="Profile" class="profile-img">
+        </div>
+
+		<div>
+        Hello World!n/
+আমি তোমাকে ভালোবাসি
+      </div>
+
+        <span class="hello-tag">Business Administration </span>
+        <h1 id="display-name"></h1>
+
+		<span class="hello-tag">Business Administration </span>
+        <h3 id="display-name"></h3>
+
+		<span class="hello-tag">Business Administration </span>
+        <h3 id="display-name"></h3>
+
+<div>
+        Hello World!n/
+আমি তোমাকে ভালোবাসি
+      </div>
+
+
+
+        <p class="profession-text" id="display-profession"></p>
+		<p class="profession-text" id="display-profession"></p>
+        <div class="social-row">
+            <a href="#" id="link-fb" class="social-item fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" id="link-ig" class="social-item ig"><i class="fab fa-instagram"></i></a>
+            <a href="#" id="link-yt" class="social-item yt"><i class="fab fa-youtube"></i></a>
+            <a href="#" id="link-tg" class="social-item tg"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+
+        <a href="#" id="link-mail" class="contact-btn">
+            Contact Me <i class="https://m.me/prem.chowdhury.327"></i>
+        </a>
+    </div>
+
+    <script>
+        // ৩. অটোমেটিক ডাটা সেট করার স্ক্রিপ্ট
+        document.getElementById('display-name').innerHTML = `${MY_DATA.firstName} <span>${MY_DATA.lastName}</span>`;
+        document.getElementById('display-profession').innerHTML = MY_DATA.profession;
+		document.getElementById('display-profession').innerHTML = MY_DATA.profession;
+        document.getElementById('display-img').src = MY_DATA.profileImage;
+        document.getElementById('link-fb').href = MY_DATA.facebook;
+        document.getElementById('link-ig').href = MY_DATA.instagram;
+        document.getElementById('link-yt').href = MY_DATA.youtube;
+        document.getElementById('link-tg').href = MY_DATA.telegram;
+        document.getElementById('link-mail').href = "https://t.me/Munna_Islam7"
+
+        // ৪. ৩ডি কার্ড এনিমেশন
+        const card = document.getElementById('card');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 45;
+            const y = (window.innerHeight / 2 - e.pageY) / 45;
+            card.style.transform = `rotateX(${y}deg) rotateY(${-x}deg)`;
+        });
+        document.addEventListener('mouseleave', () => {
+            card.style.transition = "transform 0.8s ease";
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+        document.addEventListener('mouseenter', () => {
+            card.style.transition = "none";
+        });
+    </script>
+</body>
+
+</html>
